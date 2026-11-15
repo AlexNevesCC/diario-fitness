@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { Temporizador, type Descanso } from './componentes/Temporizador'
 import { Definicoes } from './ecras/Definicoes'
+import { Hoje } from './ecras/Hoje'
 
 type Separador = 'hoje' | 'progresso' | 'definicoes'
 
@@ -9,25 +11,29 @@ const SEPARADORES: { id: Separador; nome: string; icone: string }[] = [
   { id: 'definicoes', nome: 'Definições', icone: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6' },
 ]
 
-function EmBreve({ titulo, etapa }: { titulo: string; etapa: string }) {
-  return (
-    <main className="pagina">
-      <h1>{titulo}</h1>
-      <section className="cartao">
-        <p className="suave">Este ecrã chega na {etapa}.</p>
-      </section>
-    </main>
-  )
-}
-
 export function App() {
-  const [separador, setSeparador] = useState<Separador>('definicoes')
+  const [separador, setSeparador] = useState<Separador>('hoje')
+  // O descanso vive aqui para continuar a contar ao mudar de separador.
+  const [descanso, setDescanso] = useState<Descanso | null>(null)
+
+  function iniciarDescanso(segundos: number) {
+    setDescanso(segundos > 0 ? { fim: Date.now() + segundos * 1000, total: segundos } : null)
+  }
 
   return (
     <>
-      {separador === 'hoje' && <EmBreve titulo="Hoje" etapa="etapa b" />}
-      {separador === 'progresso' && <EmBreve titulo="Progresso" etapa="etapa d" />}
+      {separador === 'hoje' && <Hoje iniciarDescanso={iniciarDescanso} />}
+      {separador === 'progresso' && (
+        <main className="pagina">
+          <h1>Progresso</h1>
+          <section className="cartao">
+            <p className="suave">Este ecrã chega na etapa d.</p>
+          </section>
+        </main>
+      )}
       {separador === 'definicoes' && <Definicoes />}
+
+      {descanso && <Temporizador key={descanso.fim} descanso={descanso} aoFechar={() => setDescanso(null)} />}
 
       <nav className="barra-inferior">
         {SEPARADORES.map((s) => (

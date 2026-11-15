@@ -36,8 +36,8 @@ export interface Dia {
   exemplo?: boolean
 }
 
-export interface ExercicioDoTreino {
-  exercicioId: number
+/** Cópia do plano no momento do treino, mais o que aconteceu ao exercício nesse dia. */
+export interface ExercicioDoTreino extends ExercicioPlaneado {
   estado: 'feito' | 'saltado' | 'substituido'
   substitutoId?: number
 }
