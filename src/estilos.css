@@ -536,3 +536,88 @@ textarea:focus {
   background: var(--destaque);
   color: #06281a;
 }
+
+/* ---------- Macros ---------- */
+
+h2.estica {
+  flex: 1;
+  margin: 0;
+}
+
+.cumprido {
+  color: var(--destaque);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.alternar {
+  display: flex;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.alternar button {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--suave);
+}
+
+.alternar button.ativa {
+  background: var(--destaque);
+  color: #06281a;
+}
+
+.grelha-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.macro .campo {
+  margin-top: 0;
+}
+
+.macro input {
+  font-size: 1.3rem;
+  font-weight: 600;
+  min-height: 52px;
+}
+
+.progresso {
+  height: 8px;
+  margin: 6px 0 2px;
+  border-radius: 4px;
+  background: var(--campo);
+  overflow: hidden;
+}
+
+.progresso div {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--suave);
+  transition: width 0.2s;
+}
+
+.macro.dentro .progresso div {
+  background: var(--destaque);
+}
+
+.macro.fora .progresso div {
+  background: var(--perigo);
+}
+
+.macro.fora small {
+  color: var(--perigo);
+}
+
+.macro.dentro small {
+  color: var(--destaque);
+}
+
+.macro small {
+  font-size: 0.78rem;
+}

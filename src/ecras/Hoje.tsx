@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { hoje, porExtenso, somarDias } from '../datas'
+import { CartaoMacros } from './hoje/CartaoMacros'
 import { CartaoTreino } from './hoje/CartaoTreino'
 
 export function Hoje({ iniciarDescanso }: { iniciarDescanso: (segundos: number) => void }) {
@@ -34,10 +35,7 @@ export function Hoje({ iniciarDescanso }: { iniciarDescanso: (segundos: number) 
 
       <CartaoTreino key={data} data={data} iniciarDescanso={iniciarDescanso} />
 
-      <section className="cartao">
-        <h2>Macros</h2>
-        <p className="suave">Chega na etapa c.</p>
-      </section>
+      <CartaoMacros key={`macros-${data}`} data={data} />
     </main>
   )
 }
