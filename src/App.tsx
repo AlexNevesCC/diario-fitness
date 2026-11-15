@@ -26,7 +26,14 @@ export function App() {
 
   return (
     <>
-      {separador === 'hoje' && <Hoje data={data} setData={setData} iniciarDescanso={iniciarDescanso} />}
+      {separador === 'hoje' && (
+        <Hoje
+          data={data}
+          setData={setData}
+          iniciarDescanso={iniciarDescanso}
+          aoAbrirDefinicoes={() => setSeparador('definicoes')}
+        />
+      )}
       {separador === 'progresso' && (
         <Progresso
           aoAbrirDia={(dia) => {

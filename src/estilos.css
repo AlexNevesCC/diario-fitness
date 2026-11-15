@@ -806,3 +806,32 @@ h2.estica {
 .legenda i {
   margin-right: 4px;
 }
+
+/* ---------- Cópia de segurança ---------- */
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mensagem {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--campo);
+  font-size: 0.9rem;
+}
+
+.aviso {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--linha);
+  color: var(--suave);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.aviso u {
+  color: var(--destaque);
+}

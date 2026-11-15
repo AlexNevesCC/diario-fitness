@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CopiaSeguranca } from './definicoes/CopiaSeguranca'
 import { Biblioteca } from './definicoes/Biblioteca'
 import { DadosExemplo } from './definicoes/DadosExemplo'
 import { EditorSessao } from './definicoes/EditorSessao'
@@ -18,6 +19,7 @@ export function Definicoes() {
       <Rotacao aoAbrir={setSessaoAberta} />
       <Biblioteca />
       <MetasDia />
+      <CopiaSeguranca />
       <DadosExemplo />
     </main>
   )

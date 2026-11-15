@@ -1,3 +1,6 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { precisaDeAviso, temDados } from '../dados/copia'
+import { lerDefinicoes } from '../dados/operacoes'
 import { hoje, porExtenso, somarDias } from '../datas'
 import { CartaoMacros } from './hoje/CartaoMacros'
 import { CartaoTreino } from './hoje/CartaoTreino'
@@ -6,9 +9,14 @@ interface Props {
   data: string
   setData: (data: string) => void
   iniciarDescanso: (segundos: number) => void
+  aoAbrirDefinicoes: () => void
 }
 
-export function Hoje({ data, setData, iniciarDescanso }: Props) {
+export function Hoje({ data, setData, iniciarDescanso, aoAbrirDefinicoes }: Props) {
+  const avisarCopia = useLiveQuery(
+    async () => precisaDeAviso((await lerDefinicoes()).ultimaExportacao, await temDados()),
+    [],
+  )
   const eHoje = data === hoje()
 
   return (
@@ -38,6 +46,12 @@ export function Hoje({ data, setData, iniciarDescanso }: Props) {
       )}
 
       <CartaoTreino key={data} data={data} iniciarDescanso={iniciarDescanso} />
+
+      {avisarCopia && (
+        <button className="aviso" onClick={aoAbrirDefinicoes}>
+          Está na altura de fazer uma cópia de segurança. <u>Exportar</u>
+        </button>
+      )}
 
       <CartaoMacros key={`macros-${data}`} data={data} />
     </main>
