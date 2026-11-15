@@ -1,3 +1,5 @@
+import { hoje, somarDias } from '../datas'
+import { tipoDiaPredefinido } from '../logica/macros'
 import { db, type Definicoes, type SessaoModelo } from './db'
 
 // ---------- Definições ----------
@@ -109,7 +111,9 @@ export async function criarExemplo(): Promise<void> {
   const planeado = (exercicioId: number, descansoSeg: number) => ({
     exercicioId, seriesAlvo: 3, repsMin: 8, repsMax: 12, descansoSeg,
   })
-  await db.transaction('rw', db.exercicios, db.sessoesModelo, async () => {
+  const { diaRefeed, metas } = await lerDefinicoes()
+  const tabelas = [db.exercicios, db.sessoesModelo, db.dias, db.treinos, db.series]
+  await db.transaction('rw', tabelas, async () => {
     const nomes = ['Exemplo: Agachamento', 'Exemplo: Supino', 'Exemplo: Remo', 'Exemplo: Curl']
     const ids: number[] = []
     for (const nome of nomes) {
@@ -121,6 +125,60 @@ export async function criarExemplo(): Promise<void> {
     const b = await criarSessao('Exemplo B', true)
     await db.sessoesModelo.update(a, { exercicios: [planeado(ids[0], 180), planeado(ids[1], 120)] })
     await db.sessoesModelo.update(b, { exercicios: [planeado(ids[2], 120), planeado(ids[3], 60)] })
+
+    // Três semanas de histórico inventado, só nos dias que ainda não têm nada registado.
+    const sessoes = [
+      { id: a, nome: 'Exemplo A', exercicios: [planeado(ids[0], 180), planeado(ids[1], 120)], kg: [90, 70] },
+      { id: b, nome: 'Exemplo B', exercicios: [planeado(ids[2], 120), planeado(ids[3], 60)], kg: [55, 14] },
+    ]
+    let treinosFeitos = 0
+    for (let ha = 21; ha >= 1; ha--) {
+      const data = somarDias(hoje(), -ha)
+      const tipoDia = tipoDiaPredefinido(data, diaRefeed)
+
+      if (!(await db.dias.get(data))) {
+        const alvo = metas[tipoDia]
+        await db.dias.add({
+          data,
+          tipoDia,
+          kcal: (alvo.kcal ?? 2000) + (ha % 5 === 0 ? 350 : (ha % 3) * 20 - 20),
+          proteina: (alvo.proteina ?? 150) - (ha % 6 === 0 ? 40 : ha % 4),
+          peso: Math.round((80 + ha * 0.1 + (ha % 3) * 0.2) * 10) / 10,
+          exemplo: true,
+        })
+      }
+
+      if (ha % 7 === 0 || ha % 2 === 0 || (await db.treinos.get(data))) continue // dias sem treino
+      const s = sessoes[treinosFeitos % 2]
+      const volta = Math.floor(treinosFeitos / 2)
+      treinosFeitos++
+      await db.treinos.add({
+        data,
+        tipo: 'sessao',
+        sessaoModeloId: s.id,
+        nomeSessao: s.nome,
+        notas: '',
+        feito: true,
+        exercicios: s.exercicios.map((p) => ({ ...p, estado: 'feito' })),
+        exemplo: true,
+      })
+      for (const [i, p] of s.exercicios.entries()) {
+        for (let ordem = 0; ordem < 3; ordem++) {
+          await db.series.add({
+            data,
+            exercicioId: p.exercicioId,
+            ordem,
+            kg: s.kg[i] + volta * 2.5,
+            reps: 10 - ordem,
+            rpe: 7 + ordem,
+            tipo: 'normal',
+            confirmada: true,
+            recorde: volta > 0 && ordem === 0,
+            exemplo: true,
+          })
+        }
+      }
+    }
   })
 }
 

@@ -621,3 +621,188 @@ h2.estica {
 .macro small {
   font-size: 0.78rem;
 }
+
+/* ---------- Progresso ---------- */
+
+.titulo-centro {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+}
+
+.titulo-centro h2 {
+  margin: 0;
+}
+
+.maiuscula::first-letter {
+  text-transform: uppercase;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+.numeros div {
+  background: var(--campo);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.numeros .largo {
+  grid-column: 1 / -1;
+}
+
+.numeros dt {
+  font-size: 0.78rem;
+  color: var(--suave);
+}
+
+.numeros dd {
+  margin: 2px 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.numeros dd small {
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: var(--suave);
+}
+
+.grafico {
+  margin: 12px 0 0;
+}
+
+.grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grafico text {
+  font-size: 10px;
+  fill: var(--suave);
+}
+
+.grafico .guia {
+  stroke: var(--linha);
+  stroke-width: 1;
+}
+
+.grafico figcaption,
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.8rem;
+  color: var(--suave);
+}
+
+.grafico figcaption i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.historico li {
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.historico .data {
+  flex: none;
+  width: 3.4em;
+  color: var(--suave);
+  font-size: 0.85rem;
+  padding-top: 2px;
+}
+
+.historico .estica {
+  flex: 1;
+  min-width: 0;
+}
+
+.historico small {
+  display: block;
+  font-size: 0.78rem;
+}
+
+.historico .direita {
+  flex: none;
+  text-align: right;
+}
+
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.dia-semana {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--suave);
+  padding: 4px 0;
+}
+
+.dia {
+  height: 48px;
+  border-radius: 10px;
+  background: var(--campo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.9rem;
+}
+
+.dia.hoje {
+  outline: 2px solid var(--destaque);
+  outline-offset: -2px;
+}
+
+.marcas {
+  display: flex;
+  gap: 3px;
+  height: 7px;
+}
+
+.marca-treino,
+.marca-bjj,
+.marca-macros {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+}
+
+.marca-treino {
+  border-radius: 50%;
+  background: var(--destaque);
+}
+
+.marca-bjj {
+  border-radius: 50%;
+  background: #6ea8fe;
+}
+
+.marca-macros {
+  border-radius: 1px;
+  background: #f5c542;
+  transform: rotate(45deg);
+}
+
+.legenda {
+  margin-bottom: 8px;
+}
+
+.legenda i {
+  margin-right: 4px;
+}

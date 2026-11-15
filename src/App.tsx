@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Temporizador, type Descanso } from './componentes/Temporizador'
 import { Definicoes } from './ecras/Definicoes'
 import { Hoje } from './ecras/Hoje'
+import { Progresso } from './ecras/Progresso'
+import { hoje } from './datas'
 
 type Separador = 'hoje' | 'progresso' | 'definicoes'
 
@@ -13,6 +15,8 @@ const SEPARADORES: { id: Separador; nome: string; icone: string }[] = [
 
 export function App() {
   const [separador, setSeparador] = useState<Separador>('hoje')
+  // O dia aberto no ecrã Hoje vive aqui para o calendário do Progresso o poder mudar.
+  const [data, setData] = useState(hoje())
   // O descanso vive aqui para continuar a contar ao mudar de separador.
   const [descanso, setDescanso] = useState<Descanso | null>(null)
 
@@ -22,14 +26,14 @@ export function App() {
 
   return (
     <>
-      {separador === 'hoje' && <Hoje iniciarDescanso={iniciarDescanso} />}
+      {separador === 'hoje' && <Hoje data={data} setData={setData} iniciarDescanso={iniciarDescanso} />}
       {separador === 'progresso' && (
-        <main className="pagina">
-          <h1>Progresso</h1>
-          <section className="cartao">
-            <p className="suave">Este ecrã chega na etapa d.</p>
-          </section>
-        </main>
+        <Progresso
+          aoAbrirDia={(dia) => {
+            setData(dia)
+            setSeparador('hoje')
+          }}
+        />
       )}
       {separador === 'definicoes' && <Definicoes />}
 

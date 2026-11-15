@@ -1,10 +1,14 @@
-import { useState } from 'react'
 import { hoje, porExtenso, somarDias } from '../datas'
 import { CartaoMacros } from './hoje/CartaoMacros'
 import { CartaoTreino } from './hoje/CartaoTreino'
 
-export function Hoje({ iniciarDescanso }: { iniciarDescanso: (segundos: number) => void }) {
-  const [data, setData] = useState(hoje())
+interface Props {
+  data: string
+  setData: (data: string) => void
+  iniciarDescanso: (segundos: number) => void
+}
+
+export function Hoje({ data, setData, iniciarDescanso }: Props) {
   const eHoje = data === hoje()
 
   return (

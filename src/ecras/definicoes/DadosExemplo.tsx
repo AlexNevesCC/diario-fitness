@@ -8,7 +8,8 @@ export function DadosExemplo() {
     <section className="cartao">
       <h2>Dados de exemplo</h2>
       <p className="suave">
-        Só para experimentar a app. Apagar o exemplo não toca nos teus dados.
+        Só para experimentar a app: duas sessões, quatro exercícios e três semanas de histórico inventado. Apagar
+        o exemplo não toca nos teus dados.
       </p>
       {existe ? (
         <button

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { hoje, somarDias } from '../datas'
 import { db } from './db'
 import {
   adicionarExercicio,
@@ -137,6 +138,23 @@ describe('dados de exemplo', () => {
     expect(sessoes.map((x) => x.nome)).toEqual(['A'])
     expect(sessoes[0].ordem).toBe(0)
     expect(sessoes[0].exercicios.map((e) => e.exercicioId)).toEqual([meu])
+  })
+
+  it('o exemplo traz histórico, respeita os dias já registados e sai todo ao apagar', async () => {
+    const ontem = somarDias(hoje(), -1)
+    await db.dias.add({ data: ontem, tipoDia: 'normal', kcal: 1234 })
+    await db.treinos.add({ data: ontem, tipo: 'bjj', notas: 'meu', feito: true, exercicios: [] })
+
+    await criarExemplo()
+    expect(await db.series.count()).toBeGreaterThan(10)
+    expect(await db.dias.count()).toBe(21)
+    expect((await db.dias.get(ontem))?.kcal).toBe(1234)
+    expect((await db.treinos.get(ontem))?.notas).toBe('meu')
+
+    await apagarExemplo()
+    expect(await db.series.count()).toBe(0)
+    expect((await db.dias.toArray()).map((d) => d.data)).toEqual([ontem])
+    expect((await db.treinos.toArray()).map((t) => t.data)).toEqual([ontem])
   })
 
   it('criar o exemplo duas vezes não duplica', async () => {
