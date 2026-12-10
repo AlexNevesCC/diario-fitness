@@ -45,9 +45,8 @@ O Neves já usa o Superpowers e o handoff para passar trabalho entre sessões, m
     - `thedotmack/claude-mem`
     - `pbakaus/impeccable`
     - `rebelytics/one-skill-to-rule-them-all`
-  - `enabledPlugins` ativa superpowers, claude-mem, impeccable e o plugin de apoio (hooks) do task-observer.
+  - `enabledPlugins` ativa superpowers, claude-mem, impeccable e task-observer. O plugin `task-observer-flush`, que o autor marca como experimental, fica de fora.
 - `.claude/skills/find-skills/`: a skill original (vercel-labs/skills), copiada tal como está, com a origem indicada.
-- `.claude/skills/task-observer/`: o pacote completo da skill (SKILL.md, references, scripts e LICENSE, CC BY 4.0), copiado de rebelytics/one-skill-to-rule-them-all.
 - `CLAUDE.md`: resumo do projeto (stack, comandos, testes, onde estão o desenho e os planos) e uma linha a remeter para o guia. O bloco de ativação do Task Observer **não** vai aqui, porque leva o caminho absoluto do PC.
 - `docs/setup-claude.md`: guia passo a passo em português.
 
@@ -63,4 +62,5 @@ O Neves já usa o Superpowers e o handoff para passar trabalho entre sessões, m
 
 - As versões exatas a copiar (usar o último commit da branch principal de cada repositório e registar o hash).
 - O texto exato do bloco de ativação: deve sair do `references/environments.md` do Task Observer.
+- Nota de 2026-12-10: o Task Observer passou de "skill copiada" para "plugin". O marketplace dele publica-o como plugin, que recebe atualizações e evita uma cópia CC BY no repositório.
 - Os nomes exatos dos plugins em `enabledPlugins` (`nome@marketplace`): devem sair do `marketplace.json` de cada repositório.
